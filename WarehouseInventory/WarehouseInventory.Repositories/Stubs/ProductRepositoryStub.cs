@@ -8,11 +8,7 @@ namespace WarehouseInventory.Repositories.Stubs
 {
     public class ProductRepositoryStub : IProductRepository
     {
-        private readonly List<Product> _items = new()
-        {
-            Product.Create(1, "Кронштейн", 100),
-            Product.Create(2, "Корпус насоса", 50)
-        };
+        private readonly List<Product> _items = new();
         private int _nextId = 3;
 
         public IReadOnlyList<Product> GetAll() => _items.ToList();
@@ -20,11 +16,6 @@ namespace WarehouseInventory.Repositories.Stubs
 
         public void Add(Product product)
         {
-            if (_items.Any(p => string.Equals(p.Name, product.Name, StringComparison.OrdinalIgnoreCase)))
-                throw new InvalidOperationException("Продукция с таким названием уже существует.");
-
-            var created = Product.Create(_nextId++, product.Name, product.OutputPerCycle);
-            _items.Add(created);
         }
 
         public void Update(Product product)

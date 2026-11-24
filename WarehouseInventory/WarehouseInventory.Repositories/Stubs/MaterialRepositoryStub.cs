@@ -9,12 +9,7 @@ namespace WarehouseInventory.Repositories.Stubs
 {
     public class MaterialRepositoryStub : IMaterialRepository
     {
-        private readonly List<Material> _items = new()
-        {
-            Material.Create(1, "Сталь листовая", MaterialCategory.Raw, "кг", 100, 2.5m, 320),
-            Material.Create(2, "Пластик ABS", MaterialCategory.Raw, "кг", 50, 4.0m, 40),
-            Material.Create(3, "Болт М8", MaterialCategory.Component, "шт", 500, 1.0m, 800)
-        };
+        private readonly List<Material> _items = new();
         private int _nextId = 4;
 
         public IReadOnlyList<Material> GetAll() => _items.ToList();
@@ -22,12 +17,6 @@ namespace WarehouseInventory.Repositories.Stubs
 
         public void Add(Material material)
         {
-            if (_items.Any(m => string.Equals(m.Name, material.Name, StringComparison.OrdinalIgnoreCase)))
-                throw new InvalidOperationException("Материал с таким названием уже существует.");
-
-            var created = Material.Create(_nextId++, material.Name, material.Category, material.Unit,
-                material.MinStock, material.ScrapPercent, material.CurrentStock, material.Article);
-            _items.Add(created);
         }
 
         public void Update(Material material)
