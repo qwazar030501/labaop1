@@ -8,10 +8,7 @@ namespace WarehouseInventory.Repositories.Stubs
 {
     public class PurchaseRequestRepositoryStub : IPurchaseRequestRepository
     {
-        private readonly List<PurchaseRequest> _items = new()
-        {
-            PurchaseRequest.Create(1, 2, 60, DateTime.Today.AddDays(-3), false)
-        };
+        private readonly List<PurchaseRequest> _items = new();
         private int _nextId = 2;
 
         public IReadOnlyList<PurchaseRequest> GetAll() => _items.ToList();
